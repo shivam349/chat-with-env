@@ -2,6 +2,7 @@ from langchain.agents import create_csv_agent
 from langchain.llms import OpenAI
 from dotenv import load_dotenv
 import os
+import tempfile
 import streamlit as st
 
 
@@ -20,9 +21,12 @@ def main():
 
     csv_file = st.file_uploader("Upload a CSV file", type="csv")
     if csv_file is not None:
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".csv") as tmp_file:
+            tmp_file.write(csv_file.getvalue())
+            csv_path = tmp_file.name
 
         agent = create_csv_agent(
-            OpenAI(temperature=0), csv_file, verbose=True)
+            OpenAI(temperature=0), csv_path, verbose=True)
 
         user_question = st.text_input("Ask a question about your CSV: ")
 
