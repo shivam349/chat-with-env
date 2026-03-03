@@ -1,11 +1,13 @@
-# Langchain Chat-CSV with OpenAI (Tutorial)
+# Langchain Chat CSV/PDF with OpenAI
 > You can find the step-by-step video tutorial to build this application [on YouTube](https://youtu.be/tjeti5vXWOU).
 
-This is a Python application that enables you to load a CSV file and ask questions about its contents using natural language. The application leverages Language Models (LLMs) to generate responses based on the CSV data. The LLM will only provide answers related to the information present in the CSV.
+This is a Python application that enables you to load a CSV or PDF file and ask questions about its contents using natural language. The application leverages OpenAI models through LangChain.
 
 ## How it works
 
-The application reads the CSV file and processes the data. It utilizes OpenAI LLMs alongside with Langchain Agents in order to answer your questions. The CSV agent then uses tools to find solutions to your questions and generates an appropriate response with the help of a LLM.
+For CSV files, the app uses a LangChain CSV agent. For PDF files, the app extracts text and asks the model to answer from document content only.
+
+The app also supports model fallback: you can provide multiple models, and if one fails, it automatically tries the next.
 
 The application employs Streamlit to create the graphical user interface (GUI) and utilizes Langchain to interact with the LLM.
 
@@ -21,6 +23,14 @@ To install the repository, follow these steps:
    ```
 
 3. Additionally, you need to obtain an OpenAI API key and add it to the `.env` file.
+
+Example `.env`:
+
+```
+OPENAI_API_KEY=your_openai_api_key_here
+OPENAI_MODEL=gpt-3.5-turbo-instruct
+OPENAI_MODELS=gpt-3.5-turbo-instruct,text-davinci-003
+```
 
 ## Usage
 

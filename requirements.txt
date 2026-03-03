@@ -41,6 +41,7 @@ genapi==0.0.8
 google_api_python_client==2.86.0
 google_auth_oauthlib==1.0.0
 googlemaps==4.10.0
+google-genai==1.65.0
 gptcache==0.1.22
 greenlet==2.0.2
 guardrails==2.0.0
@@ -125,6 +126,7 @@ tornado==6.1
 transformers==4.28.1
 truststore==0.7.0
 tweepy==4.14.0
+tabulate==0.9.0
 urllib3_secure_extra==0.1.0
 uvloop==0.17.0
 vespa==0.6
