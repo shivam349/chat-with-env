@@ -23,7 +23,7 @@ ConfigParser==5.3.0
 contextlib2==21.6.0
 cryptography==40.0.2
 cx_Oracle==8.3.0
-Cython==0.29.33
+cython
 datasets==2.12.0
 disco==1.40.4
 dl==0.1.0
@@ -32,6 +32,7 @@ docutils==0.20
 docx2txt==0.8
 duckdb==0.7.1
 elasticsearch==8.7.0
+python-dotenv
 email_validator==2.0.0.post2
 extract_msg==0.41.0
 fake_useragent==1.1.3
